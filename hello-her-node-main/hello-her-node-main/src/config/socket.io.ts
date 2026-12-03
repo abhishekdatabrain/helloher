@@ -149,22 +149,21 @@ export const configureSocket = async (
 
       try {
         const provider = await Provider.findById(userId)
-          .select("isOnline socketId connectedUsers name alias isOnCall currentCallStartedAt")
+          .select("isOnline socketId connectedUsers name alias isOnCall currentCallStartedAt lastActive")
           .exec();
 
         if (provider) {
-          const wasOnline = !!provider.isOnline;
           provider.socketId = socket.id;
           provider.lastActive = new Date();
-          provider.isOnline = true;
           await provider.save();
 
+          const isManuallyOnline = !!provider.isOnline;
           const presencePayload = {
             providerId: provider._id.toString(),
             providerName: provider.alias || provider.name || "Provider",
-            status: "online" as const,
-            isOnline: true,
-            lastSeen: null,
+            status: isManuallyOnline ? ("online" as const) : ("offline" as const),
+            isOnline: isManuallyOnline,
+            lastSeen: isManuallyOnline ? null : provider.lastActive?.toISOString() || null,
           };
 
           try {
@@ -181,16 +180,6 @@ export const configureSocket = async (
             io.emit("provider:presence", presencePayload);
           } catch (e) {
             console.error("Failed to emit provider:presence on addUser:", e);
-          }
-
-          if (!wasOnline) {
-            try {
-              const getSocketUser = (id: string) => users.find((u) => u.userId === id.toString());
-              const { ProviderController } = await import("../public/Provider/provider.controller");
-              await ProviderController.notifyProviderOnline(provider, io, getSocketUser);
-            } catch (e) {
-              console.error("Failed to notify users of provider online on addUser:", e);
-            }
           }
         }
 
@@ -711,7 +700,7 @@ export const configureSocket = async (
           if (provider) {
             provider.isOnCall = false;
             provider.currentCallStartedAt = null;
-            provider.isOnline = false;
+            // Keep provider.isOnline controlled exclusively by manual toggle
             provider.socketId = null;
             provider.lastActive = new Date();
             await provider.save();
@@ -723,20 +712,6 @@ export const configureSocket = async (
               });
             } catch (e) {
               console.error("Failed to emit provider:oncall on disconnect:", e);
-            }
-
-            try {
-              const payload = {
-                providerId: provider._id.toString(),
-                providerName: provider.alias || provider.name || "Provider",
-                status: "offline",
-                isOnline: false,
-                lastSeen: provider.lastActive?.toISOString() || new Date().toISOString(),
-              };
-              io.emit("provider_offline", payload);
-              io.emit("provider:presence", payload);
-            } catch (e) {
-              console.error("Failed to emit provider_offline on disconnect:", e);
             }
           }
         } catch (err) {

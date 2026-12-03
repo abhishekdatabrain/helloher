@@ -1850,6 +1850,7 @@ export class ProviderController {
 
       const previousIsOnline = !!existingProvider.isOnline;
       let shouldNotifyProviderOnline = false;
+      let isOnlineToggled = false;
 
       const { name, email, alias, age, languages, bio, phoneNumber } = req.body;
 
@@ -2063,7 +2064,11 @@ export class ProviderController {
             req.body[field] === "1";
           console.log(`[DEBUG] updateProvider - boolean field ${field} set:`, updateData[field]);
           if (field === "isOnline") {
+            isOnlineToggled = true;
             shouldNotifyProviderOnline = updateData[field] === true;
+            if (updateData[field] === false) {
+              updateData.lastActive = new Date();
+            }
           }
         }
       });
@@ -2141,6 +2146,31 @@ export class ProviderController {
         updatedAt: populatedProvider?.updatedAt,
         bankAccount: populatedProvider?.bankAccount,
       });
+
+      if (isOnlineToggled && populatedProvider) {
+        try {
+          const io = req.app.get("socketio");
+          const isNowOnline = !!populatedProvider.isOnline;
+          const presencePayload = {
+            providerId: populatedProvider._id.toString(),
+            providerName: populatedProvider.alias || populatedProvider.name || "Provider",
+            status: isNowOnline ? ("online" as const) : ("offline" as const),
+            isOnline: isNowOnline,
+            lastSeen: isNowOnline
+              ? null
+              : populatedProvider.lastActive?.toISOString() || new Date().toISOString(),
+          };
+
+          if (io) {
+            if (!isNowOnline) {
+              io.emit("provider_offline", presencePayload);
+            }
+            io.emit("provider:presence", presencePayload);
+          }
+        } catch (presenceErr) {
+          console.error("Error emitting provider:presence on manual toggle:", presenceErr);
+        }
+      }
 
       if (shouldNotifyProviderOnline && populatedProvider) {
         try {
