@@ -3,6 +3,7 @@ import crypto from "crypto";
 import { Wallet } from "../../modals/wallet.model";
 import { WalletTransaction } from "../../modals/walletTransaction.model";
 import Admin from "../../modals/admin.model";
+import { User } from "../../modals/user.model";
 import ApiResponse from "../../utils/ApiResponse";
 
 export const razorpayWebhook = async (req: Request, res: Response, next: NextFunction) => {
@@ -57,6 +58,16 @@ export const razorpayWebhook = async (req: Request, res: Response, next: NextFun
                 { $inc: { balance: txn.amount } },
                 { new: true }
             );
+
+            if (
+                String(txn.entityType).toLowerCase() === "user" &&
+                txn.type === "recharge" &&
+                txn.entityId
+            ) {
+                await User.findByIdAndUpdate(txn.entityId, {
+                    $set: { isPaid: true, rechargeExpiryDate: null },
+                });
+            }
 
             // Update admin total recharge
             const adminId = process.env.ADMIN_USER_ID;

@@ -5,7 +5,7 @@ import { RechargePlan } from "../../modals/RechargePlan.model";
 import razorpay from "../../config/razorpay.config";
 import ApiError from "../../utils/ApiError";
 import ApiResponse from "../../utils/ApiResponse";
-import { IUser } from "../../modals/user.model";
+import { User, IUser } from "../../modals/user.model";
 import mongoose, { Types } from "mongoose";
 import Admin from "../../modals/admin.model";
 import dotenv from "dotenv";
@@ -165,6 +165,10 @@ export const verifyRechargePayment = async (
 
         wallet.transactions.push(transaction._id as Types.ObjectId);
         await wallet.save();
+
+        await User.findByIdAndUpdate(userId, {
+            $set: { isPaid: true, rechargeExpiryDate: null },
+        });
 
         // 🏦 Update admin stats
         const adminId = process.env.ADMIN_USER_ID;

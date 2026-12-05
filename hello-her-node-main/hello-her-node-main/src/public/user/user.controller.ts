@@ -756,7 +756,7 @@ export class UserController {
       const users = await userService.getAll({
         ...req.query,
         role: "user",
-        // isDeleted: false,
+        isDeleted: false,
         // isAdmin: false,
       });
       const resultWithActiveImage = {
@@ -781,10 +781,29 @@ export class UserController {
     next: NextFunction,
   ) {
     try {
-      const userId = req.user?.id;
-      if (!userId) throw new ApiError(401, "Unauthorized");
+      const authUser = (req as any).user as
+        | { id?: string; role?: string }
+        | undefined;
+      const authUserId = authUser?.id;
+      if (!authUserId) throw new ApiError(401, "Unauthorized");
 
-      await User.deleteOne({ _id: userId });
+      const paramId = req.params?.id;
+      if (paramId) {
+        if (!mongoose.Types.ObjectId.isValid(paramId)) {
+          throw new ApiError(400, "Invalid user ID");
+        }
+        if (authUser?.role !== "admin" && paramId !== authUserId) {
+          throw new ApiError(403, "Forbidden: Admin access required");
+        }
+
+        const deletedUser = await User.findByIdAndDelete(paramId);
+        if (!deletedUser) {
+          throw new ApiError(404, "User not found");
+        }
+      } else {
+        await User.deleteOne({ _id: authUserId });
+      }
+
       return res.status(200).json(new ApiResponse(200, {}, "Account deleted"));
     } catch (err) {
       next(err);

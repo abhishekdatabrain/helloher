@@ -53,6 +53,13 @@ userRouter.get(
   asyncHandler(UserController.getUserById),
 );
 
+userRouter.delete(
+  "/all/:id",
+  authenticateToken,
+  isAdmin,
+  asyncHandler(UserController.deleteAccountById),
+);
+
 // ⭐ Favorites
 userRouter.post(
   "/favorite",
