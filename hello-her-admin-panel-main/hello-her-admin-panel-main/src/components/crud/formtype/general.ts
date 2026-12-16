@@ -1204,6 +1204,68 @@ export const bannerFormFields: FormField[] = [
   // },
 ];
 
+export const websiteHeroFormFields: FormField[] = [
+  {
+    type: "textarea",
+    name: "title",
+    label: "Hero Headline",
+    required: true,
+    rows: 2,
+    placeholder: "Someone to Talk To.\nAnytime You Feel Alone",
+  },
+  {
+    type: "text",
+    name: "tagline",
+    label: "Tagline (Bold Italic)",
+    placeholder: "No judgment. Just understanding.",
+  },
+  {
+    type: "textarea",
+    name: "description",
+    label: "Hero Description",
+    required: true,
+    rows: 4,
+    placeholder: "Enter hero section description",
+  },
+  {
+    type: "text",
+    name: "primaryButtonText",
+    label: "Primary Button Text",
+    placeholder: "Start Talking",
+  },
+  {
+    type: "text",
+    name: "primaryButtonUrl",
+    label: "Primary Button URL",
+    placeholder: "contact.html",
+  },
+  {
+    type: "text",
+    name: "secondaryButtonText",
+    label: "Secondary Button Text",
+    placeholder: "Join as a Listener",
+  },
+  {
+    type: "text",
+    name: "secondaryButtonUrl",
+    label: "Secondary Button URL",
+    placeholder: "join_a_listener.html",
+  },
+  {
+    type: "file",
+    name: "image",
+    required: false,
+    label: "Hero Image (Optional, max 1 MB)",
+    placeholder: "Upload hero image",
+  },
+  {
+    type: "choose",
+    name: "isActive",
+    label: "Is Active",
+    placeholder: "Toggle to activate or deactivate this hero section",
+  },
+];
+
 export const lessonFormFields: FormField[] = [
   {
     type: "text",

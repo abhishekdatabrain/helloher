@@ -19,6 +19,7 @@ import policyRoutes from "../admin/policy/policy.route";
 import avatarRoutes from "../admin/avatar/avatar.routes"
 import couponRoutes from "../admin/coupon/coupon.routes";
 import bannerRoutes from "../admin/banner/banner.routes";
+import websiteHeroRoutes from "../admin/websiteHero/websiteHero.routes";
 import RevenueRoutes from "../admin/revenue/revenue.routes"
 import dashboardRoutes from "../admin/dashboard/dashboard.routes"
 import agreementRoutes from "../admin/agreement/agreement.routes"
@@ -70,6 +71,7 @@ router.use("/bank", bankRoutes);
 router.use("/admin", adminRoutes);
 router.use("/terms", termsRoutes);
 router.use("/banner", bannerRoutes);
+router.use("/website-hero", websiteHeroRoutes);
 router.use("/coupon", couponRoutes);
 router.use("/policy", policyRoutes);
 router.use("/revenue", RevenueRoutes);

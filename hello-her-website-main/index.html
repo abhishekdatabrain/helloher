@@ -30,6 +30,27 @@
             /* perspective: 1200px; */
             filter: none !important;
         }
+
+        @keyframes disclaimer-marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .disclaimer-marquee-track {
+            display: flex;
+            width: max-content;
+            animation: disclaimer-marquee 38s linear infinite;
+            will-change: transform;
+        }
+
+        .disclaimer-marquee-wrapper:hover .disclaimer-marquee-track {
+            animation-play-state: paused;
+        }
     </style>
 </head>
 
@@ -68,7 +89,7 @@
                 </li>
                 <li><a href="contact.html" class="hover:text-[#134CA8] block md:inline">Contact Us</a></li>
                 <li class="md:hidden">
-                    <a href="#"
+                    <a href="https://play.google.com/store/apps/details?id=com.helloher.user"
                         class="bg-[#2E7DFC] text-white px-4 py-3 rounded-lg flex items-center justify-center space-x-2 hover:bg-blue-700 w-full">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -83,7 +104,7 @@
 
             <!-- Download Button -->
             <div class="hidden md:flex mt-4 md:mt-0">
-                <a href="#"
+                <a href="https://play.google.com/store/apps/details?id=com.helloher.user"
                     class="bg-[#2E7DFC] text-white px-3 lg:px-4 py-3 lg:py-4 rounded-lg flex items-center space-x-2 hover:bg-blue-700 text-sm lg:text-base">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -103,7 +124,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
             <!-- Hero Text -->
             <div class="text-center md:text-left order-1">
-                <h1
+                <h1 id="hero-title"
                     class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-snug md:leading-tight mb-4 sm:mb-6">
                     Someone to Talk To.<br />
                     Anytime You Feel Alone
@@ -113,15 +134,15 @@
                     judgment-free space. Talk openly, feel heard, and ease
                     your loneliness—one conversation at a time. -->
 
-                    <b><i>No judgment. Just understanding.</i></b><br />
+                    <b><i id="hero-tagline">No judgment. Just understanding.</i></b><br />
 
-                    From relationship challenges to breakup pain, find genuine emotional support with trusted, verified
+                    <span id="hero-description">From relationship challenges to breakup pain, find genuine emotional support with trusted, verified
                     female listeners. A confidential space to speak your heart and feel supported—one meaningful
-                    conversation at a time.
+                    conversation at a time.</span>
                 </p>
 
                 <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center md:justify-start">
-                    <a href="contact.html"
+                    <a id="hero-primary-btn" href="contact.html"
                         class="bg-blue-600 text-white px-5 sm:px-6 py-3 rounded-xl font-semibold w-full sm:w-auto hover:bg-blue-700 transition-colors">
                         <div class="flex gap-3 sm:gap-4 justify-center sm:justify-start items-center">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
@@ -130,10 +151,10 @@
                                 <path
                                     d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
                             </svg>
-                            <span class="text-sm sm:text-base">Start Talking</span>
+                            <span id="hero-primary-btn-text" class="text-sm sm:text-base">Start Talking</span>
                         </div>
                     </a>
-                    <a href="#"
+                    <a id="hero-secondary-btn" href="#"
                         class="border border-[#2E7DFC] text-gray-700 px-5 sm:px-6 py-3 rounded-xl font-semibold w-full sm:w-auto hover:bg-gray-50 transition-colors">
                         <div class="flex gap-3 sm:gap-4 justify-center sm:justify-start items-center">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
@@ -143,7 +164,7 @@
                                 <path d="M18 8L22 12L18 16" />
                                 <path d="M2 12H22" />
                             </svg>
-                            <span class="text-sm sm:text-base">Join as a Listener</span>
+                            <span id="hero-secondary-btn-text" class="text-sm sm:text-base">Join as a Listener</span>
                         </div>
                     </a>
                 </div>
@@ -151,7 +172,7 @@
 
             <!-- Hero Visual -->
             <div class="relative flex justify-center md:justify-end h-[80%] order-2">
-                <img src="./public/hero.png" alt="hero_img"
+                <img id="hero-image" src="./public/hero.png" alt="hero_img"
                     class="w-full max-w-xs sm:max-w-md md:max-w-full object-contain" />
             </div>
         </div>
@@ -551,9 +572,33 @@
             </div>
         </div>
     </section>
+    <!-- Emotional Support & Emergency Disclaimer -->
+    <section class="px-4 py-4 sm:py-6">
+        <div class="max-w-7xl mx-auto">
+            <div
+                class="bg-[#2665F2] rounded-2xl py-3.5 sm:py-4 border border-blue-400/30 overflow-hidden disclaimer-marquee-wrapper">
+                <div class="disclaimer-marquee-track">
+                    <div class="flex shrink-0 items-center gap-12 pr-12">
+                        <p
+                            class="inline-flex items-center gap-3 whitespace-nowrap text-white text-sm sm:text-[15px] font-medium tracking-wide">
+                            <span class="w-2 h-2 rounded-full bg-white/80 shrink-0"></span>
+                            HelloHer listeners offer emotional support and are not licensed doctors or therapists. In an
+                            emergency or if you feel unsafe, call your local emergency or helpline number right away.
+                        </p>
+                        <p
+                            class="inline-flex items-center gap-3 whitespace-nowrap text-white text-sm sm:text-[15px] font-medium tracking-wide">
+                            <span class="w-2 h-2 rounded-full bg-white/80 shrink-0"></span>
+                            HelloHer listeners offer emotional support and are not licensed doctors or therapists. In an
+                            emergency or if you feel unsafe, call your local emergency or helpline number right away.
+                        </p>
+                    </div>
 
+                </div>
+            </div>
+        </div>
+    </section>
     <!-- CTA -->
-    <section class="px-4 py-12 sm:py-16 bg-white">
+    <section class="px-4 py-6 sm:py-16 bg-white">
         <div
             class="max-w-7xl mx-auto relative overflow-hidden bg-[#2665F2] rounded-[2.5rem] py-16 sm:py-24 px-6 sm:px-12 text-center text-white">
 
@@ -586,7 +631,7 @@
                         Start Your First Conversation
                     </a>
 
-                    <a href="#"
+                    <a href="https://play.google.com/store/apps/details?id=com.helloher.user"
                         class="w-full sm:w-auto flex items-center justify-center gap-2 border-2 border-white/40 bg-white/10 backdrop-blur-sm text-white px-8 py-4 rounded-xl font-bold text-sm sm:text-base transition-all hover:bg-white/20">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <rect x="7" y="2" width="10" height="20" rx="2" ry="2"></rect>
@@ -600,7 +645,7 @@
     </section>
 
     <!-- SMARTPHONE -->
-    <section class="py-8 md:py-12 bg-white overflow-hidden">
+    <section class="py-6 md:py-10 bg-white overflow-hidden">
         <div class="max-w-3xl mx-auto px-4 text-center">
 
             <div class="flex justify-center mb-8 md:mb-12">
@@ -627,7 +672,7 @@
 
             <div class="flex  items-center justify-center gap-4 px-4 sm:px-0">
 
-                <a href="#"
+                <a href="https://play.google.com/store/apps/details?id=com.helloher.user"
                     class="w-fit sm:w-auto flex items-center gap-3 px-6 py-2.5 border border-[#2E7DFC] rounded-lg hover:bg-gray-50 transition-all shadow-md shadow-black/30 group">
                     <img src="./public/playstore.svg" alt="playstore" class="w-6 h-6 md:w-8 md:h-8" />
                     <div class="text-left">
@@ -645,7 +690,9 @@
 
             </div>
         </div>
+
     </section>
+
 
     <!-- FOOTER -->
     <footer class="bg-white pt-6 pb-8 border-t border-gray-100">
@@ -666,13 +713,14 @@
                         <div class="w-full">
                             <h4 class="text-slate-900 font-bold text-sm mb-4">Follow us:</h4>
                             <div class="flex justify-center md:justify-start gap-4">
-                                <a href="#" class="text-blue-600 hover:opacity-80 transition-opacity">
+                                <a href="https://www.facebook.com/share/18N1a1p4DP/"
+                                    class="text-blue-600 hover:opacity-80 transition-opacity">
                                     <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                                         <path
                                             d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
                                     </svg>
                                 </a>
-                                <a href="join_a_listener.html"
+                                <a href="https://www.instagram.com/helloher.official?igsh=MTJhZHVnN3JkcnZ1bA=="
                                     class="text-blue-600 hover:opacity-80 transition-opacity">
                                     <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                                         <path
@@ -718,7 +766,8 @@
                                     class="text-slate-600 hover:text-blue-600 transition-colors font-medium">Grievance
                                     Redressal Policy</a></li>
                             <li><a href="child-safety-standards.html"
-                                    class="text-slate-600 hover:text-blue-600 transition-colors font-medium">Child Safety
+                                    class="text-slate-600 hover:text-blue-600 transition-colors font-medium">Child
+                                    Safety
                                     Standards Policy</a></li>
                         </ul>
                     </div>
@@ -959,6 +1008,83 @@
 
     window.addEventListener('resize', updateTestimonialPosition);
     renderTestimonials();
+
+    // Dynamic Hero Section Loader (managed from HelloHer Admin Panel)
+    (function loadHeroSection() {
+        const getHeroApiBaseUrl = () => {
+            const { hostname, protocol } = window.location;
+            if (protocol === 'file:' || hostname === 'localhost' || hostname === '127.0.0.1') {
+                return 'http://localhost:5018';
+            }
+            return 'https://api.helloher.in';
+        };
+
+        const isSafeUrl = (url) => {
+            if (!url || typeof url !== 'string') return false;
+            const trimmed = url.trim();
+            if (!trimmed) return false;
+            if (trimmed.startsWith('#') || trimmed.startsWith('/') || /^[a-zA-Z0-9._-]+(\.html)?(\?.*)?$/.test(trimmed)) {
+                return true;
+            }
+            return /^https?:\/\//i.test(trimmed) || /^mailto:/i.test(trimmed) || /^tel:/i.test(trimmed);
+        };
+
+        const escapeHtml = (str) =>
+            String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+
+        fetch(`${getHeroApiBaseUrl()}/api/website-hero/public`)
+            .then((res) => (res.ok ? res.json() : null))
+            .then((json) => {
+                const hero = json?.data;
+                if (!hero) return;
+
+                const titleEl = document.getElementById('hero-title');
+                const taglineEl = document.getElementById('hero-tagline');
+                const descEl = document.getElementById('hero-description');
+                const primaryBtn = document.getElementById('hero-primary-btn');
+                const primaryTextEl = document.getElementById('hero-primary-btn-text');
+                const secondaryBtn = document.getElementById('hero-secondary-btn');
+                const secondaryTextEl = document.getElementById('hero-secondary-btn-text');
+                const imageEl = document.getElementById('hero-image');
+
+                if (titleEl && hero.title) {
+                    titleEl.innerHTML = escapeHtml(hero.title).replace(/\r?\n/g, '<br />');
+                }
+                if (taglineEl && hero.tagline !== undefined) {
+                    taglineEl.textContent = hero.tagline;
+                }
+                if (descEl && hero.description) {
+                    descEl.textContent = hero.description;
+                }
+                if (primaryTextEl && hero.primaryButtonText) {
+                    primaryTextEl.textContent = hero.primaryButtonText;
+                }
+                if (primaryBtn && isSafeUrl(hero.primaryButtonUrl)) {
+                    primaryBtn.setAttribute('href', hero.primaryButtonUrl.trim());
+                }
+                if (secondaryTextEl && hero.secondaryButtonText) {
+                    secondaryTextEl.textContent = hero.secondaryButtonText;
+                }
+                if (secondaryBtn && isSafeUrl(hero.secondaryButtonUrl)) {
+                    secondaryBtn.setAttribute('href', hero.secondaryButtonUrl.trim());
+                }
+                if (imageEl && hero.image && isSafeUrl(hero.image)) {
+                    imageEl.onerror = () => {
+                        imageEl.onerror = null;
+                        imageEl.src = './public/hero.png';
+                    };
+                    imageEl.src = hero.image.trim();
+                }
+            })
+            .catch(() => {
+                // Keep default static Hero content silently on network/API error
+            });
+    })();
 
 </script>
 

@@ -429,6 +429,14 @@ export const tabs = [
         pageTitle: "Banner Management",
         permission: "manageBanners",
       },
+      {
+        id: 142,
+        icon: FaHome,
+        label: "Website Hero",
+        href: "/dashboard/website-hero",
+        pageTitle: "Website Hero Section Management",
+        permission: "manageBanners",
+      },
     ],
   },
   {

@@ -6,6 +6,7 @@ import RoomForm from "../crud/forms/RoomForm";
 import UserForm from "../crud/forms/Adminform";
 import StateForm from "../crud/forms/StateForm";
 import BannerForm from "../crud/forms/BannerForm";
+import WebsiteHeroForm from "../crud/forms/WebsiteHeroForm";
 import CouponForm from "../crud/forms/CouponForm";
 import ManageRoleForm from "../crud/forms/Roleform";
 import Featureform from "../crud/forms/Featureform";
@@ -100,6 +101,8 @@ const FormRenderer: React.FC<FormRendererProps> = (props: any) => {
       return <WithdrawalFrom {...props} />;
     case "Banner":
       return <BannerForm {...props} />;
+    case "Website Hero":
+      return <WebsiteHeroForm {...props} />;
     case "Country":
       return <CountryForm {...props} />;
     case "State":

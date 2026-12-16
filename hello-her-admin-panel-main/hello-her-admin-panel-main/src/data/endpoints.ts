@@ -15,6 +15,7 @@ export const endpoints: any = {
   Pricing: { url: "api/price", operations: operations },
   Coupon: { url: "api/coupon", operations: operations },
   Banner: { url: "api/banner", operations: operations },
+  "Website Hero": { url: "api/website-hero", operations: operations },
   Employee: { url: "api/admin", operations: operations },
   Payments: { url: "api/payment", operations: operations },
   Dashboard: { url: "api/dashboard", operations: operations },
