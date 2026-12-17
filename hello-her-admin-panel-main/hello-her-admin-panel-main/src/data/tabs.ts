@@ -277,6 +277,14 @@ export const tabs = [
         permission: "managePrivacyPolicy",
       },
       {
+        id: 94,
+        icon: FaShieldAlt,
+        label: "Privacy Policy (API)",
+        href: "/dashboard/privacy-policy",
+        pageTitle: "Privacy Policy (API) Management",
+        permission: "managePrivacyPolicy",
+      },
+      {
         id: 93,
         icon: FaHandshake,
         label: "Agreement",

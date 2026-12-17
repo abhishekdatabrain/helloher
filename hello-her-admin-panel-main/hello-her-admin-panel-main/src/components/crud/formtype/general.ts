@@ -2872,3 +2872,57 @@ export const withdrawalsFormType: FormField[] = [
   },
 
 ]
+
+export const privacyPolicyFormType: FormField[] = [
+  {
+    type: "text",
+    name: "title",
+    label: "Title",
+    placeholder: "Privacy Policy",
+    required: true,
+    maxLength: 200,
+  },
+  {
+    type: "select",
+    name: "status",
+    label: "Status",
+    placeholder: "Select Status",
+    required: true,
+    options: [
+      { value: "ACTIVE", label: "ACTIVE" },
+      { value: "INACTIVE", label: "INACTIVE" },
+    ],
+  },
+  {
+    type: "text",
+    name: "image",
+    label: "Banner Image URL (Optional)",
+    placeholder: "https://...",
+    required: false,
+  },
+  {
+    type: "text",
+    name: "seo.metaTitle",
+    label: "SEO Meta Title (Optional)",
+    placeholder: "Privacy Policy - Hello Her",
+    required: false,
+  },
+  {
+    type: "textarea",
+    name: "seo.metaDescription",
+    label: "SEO Meta Description (Optional)",
+    placeholder: "Enter SEO meta description",
+    rows: 2,
+    widthFull: true,
+    required: false,
+  },
+  {
+    type: "textarea",
+    name: "content",
+    label: "Policy Content (Markdown / Text)",
+    placeholder: "Enter privacy policy content",
+    rows: 10,
+    widthFull: true,
+    required: true,
+  },
+];

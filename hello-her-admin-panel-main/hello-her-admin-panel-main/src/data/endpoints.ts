@@ -35,6 +35,7 @@ export const endpoints: any = {
   Helpdesk: { url: "api/helpdesk", operations: operations },
   Terms: { url: "api/terms", operations: operations },
   Policy: { url: "api/policy", operations: operations },
+  "Privacy Policy": { url: "api/privacy-policy", operations: operations },
   Agreement: { url: "api/agreement", operations: operations },
   Withdrawals: { url: "api/withdrawals", operations: operations },
   // Withdrawals: { url: "api/withdrawals/pending", operations: operations },

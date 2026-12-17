@@ -29,6 +29,7 @@ import ServiceProviderForm from "../crud/forms/ServiceProviderForm";
 import RechargePlanForm from "../crud/forms/RechargePlanForm";
 import TermsForm from "../crud/forms/TermsForm";
 import PolicyForm from "../crud/forms/PolicyForm";
+import PrivacyPolicyForm from "../crud/forms/PrivacyPolicyForm";
 import WithdrawalFrom from "../crud/forms/WithdrawalFrom";
 import EditUserForm from "../crud/forms/EditUserForm";
 import CommissionForm from "../crud/forms/CommissionForm";
@@ -97,6 +98,8 @@ const FormRenderer: React.FC<FormRendererProps> = (props: any) => {
       return <TermsForm {...props} />;
     case "Policy":
       return <PolicyForm {...props} />;
+    case "Privacy Policy":
+      return <PrivacyPolicyForm {...props} />;
     case "Withdrawals":
       return <WithdrawalFrom {...props} />;
     case "Banner":
