@@ -13,7 +13,7 @@ const columns = [
   { key: "_id", label: "ID", sortable: true },
   { key: "question", label: "Question", sortable: true },
   { key: "answer", label: "Answer", sortable: false },
-  { key: "categoryName", label: "Category", sortable: true },
+  { key: "category.name", label: "Category", sortable: true },
   {
     key: "isActive",
     label: "Status",
@@ -32,9 +32,9 @@ const filterOptions = [
 
 const Page: React.FC = () => {
   const formType = "FAQs";
-  const { data, loading, error } = useFetch(formType);
-  const updatedData = data?.data.result;
-  const paginationData = data?.data.pagination;
+  const { data, loading, error } = useFetch(endpoints[formType]?.url);
+  const updatedData = data?.data?.result;
+  const paginationData = data?.data?.pagination;
 
   const { user } = useAuth();
   const operationsAllowed =

@@ -377,6 +377,14 @@ export const tabs = [
         pageTitle: "Call Reviews & Ratings",
         permission: "viewUserFeedback",
       },
+      {
+        id: 125,
+        icon: FaPaperPlane,
+        label: "Website Contact Inquiries",
+        href: "/dashboard/contact-requests",
+        pageTitle: "Website Contact Inquiries",
+        permission: "viewUserFeedback",
+      },
     ]
   },
   {
@@ -443,6 +451,14 @@ export const tabs = [
         label: "Website Hero",
         href: "/dashboard/website-hero",
         pageTitle: "Website Hero Section Management",
+        permission: "manageBanners",
+      },
+      {
+        id: 143,
+        icon: FaQuestionCircle,
+        label: "FAQs",
+        href: "/dashboard/faqs",
+        pageTitle: "FAQs Management",
         permission: "manageBanners",
       },
     ],

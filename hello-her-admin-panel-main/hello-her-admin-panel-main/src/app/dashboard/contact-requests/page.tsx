@@ -8,12 +8,11 @@ import Wrapper from "@/components/common/Wrapper";
 import TableComponent from "@/components/common/Table";
 
 const columns = [
-  { key: "id", label: "Query ID" },
-  { key: "name", label: "Full Name", sortable: true },
-  { key: "email", label: "Email Address", sortable: true },
-  { key: "phone", label: "Phone Number", sortable: true },
-  { key: "subject", label: "Subject", sortable: true },
-  { key: "message", label: "Message" },
+  { key: "_id", label: "Inquiry ID" },
+  { key: "senderName", label: "Full Name", sortable: true },
+  { key: "senderEmail", label: "Email Address", sortable: true },
+  { key: "senderMobile", label: "Contact No", sortable: true },
+  { key: "query", label: "Message" },
   {
     key: "status",
     label: "Status",
@@ -21,17 +20,19 @@ const columns = [
     multiPurposeProps: { type: "label" },
     sortable: true,
   },
-  { key: "createdAt", label: "Received On", isDate: true, sortable: true },
+  { key: "createdAt", label: "Received On", isDateTime: true, sortable: true },
 ];
 
 const filterOptions = [
-  { label: "Code", value: "code" },
-  { label: "Type", value: "type" },
-  { label: "Target", value: "target" },
+  { label: "Name", value: "senderName" },
+  { label: "Email", value: "senderEmail" },
+  { label: "Contact No", value: "senderMobile" },
+  { label: "Message", value: "query" },
+  { label: "Status", value: "status" },
 ];
 
 const Page: React.FC = () => {
-  const formType = "Coupon";
+  const formType = "Contact Inquiries";
   const { data, loading, error } = useFetch(endpoints[formType]?.url);
   const updatedData = data?.data?.result;
   const paginationData = data?.data?.pagination;

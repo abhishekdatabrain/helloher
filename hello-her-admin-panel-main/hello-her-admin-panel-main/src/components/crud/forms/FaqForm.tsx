@@ -7,6 +7,7 @@ import { faqFormFields } from "../formtype/general";
 import { Fetch, Post, Put } from "@/hooks/apiUtils";
 import DynamicForm from "@/components/common/DynamicForm";
 import {
+  evaluateBooleanInput,
   populateFormData,
   populateFormFields,
   getSelectFormattedData,
@@ -30,26 +31,32 @@ const FaqForm: React.FC<FaqFormProps> = (props: any) => {
     data._id ? populateFormFields(faqFormFields, data) : faqFormFields
   );
 
-  const [formData, setFormData] = useState<any>(
-    data._id
-      ? populateFormData(faqFormFields, flattenOneLevelPreserveKeys(data))
-      : {}
-  );
+  const [formData, setFormData] = useState<any>(() => {
+    if (!data?._id) return { isActive: "Active" };
+    const populated: Record<string, any> = populateFormData(
+      faqFormFields,
+      flattenOneLevelPreserveKeys(data)
+    );
+    return {
+      ...populated,
+      category: data?.category?._id || data?.category || populated?.category || "",
+      isActive: evaluateBooleanInput(data?.isActive) ? "Active" : "Inactive",
+    };
+  });
 
   useEffect(() => {
     const fetchCategrory = async () => {
       try {
-        const url = "/api/faqcategory";
+        const url = endpoints["FAQ Category"]?.url || "api/faq/category";
         const params = { limit: 5000, page: 1 };
         const response: any = await Fetch(url, params, 5000, true, false);
         if (response.success && response?.data?.result.length > 0) {
           const selectData = getSelectFormattedData(response?.data?.result);
-          const updatedFormField = formField.map((obj: any) => {
-            if (obj.name === "category")
-              return { ...obj, options: selectData };
-            return obj;
-          });
-          setFormField(updatedFormField);
+          setFormField((prev: any[]) =>
+            prev.map((obj: any) =>
+              obj.name === "category" ? { ...obj, options: selectData } : obj
+            )
+          );
         }
       } catch (error) {
         console.log("Error: ", error);
@@ -67,10 +74,13 @@ const FaqForm: React.FC<FaqFormProps> = (props: any) => {
         }`;
 
       setSubmitting(true);
-      updatedData = { ...updatedData, isActive: updatedData?.isActive === "active" }
+      const payload = {
+        ...updatedData,
+        isActive: evaluateBooleanInput(updatedData?.isActive),
+      };
       const response: any = data._id
-        ? await Put(url, updatedData)
-        : await Post(url, updatedData);
+        ? await Put(url, payload)
+        : await Post(url, payload);
 
       if (response.success) {
         const fetchUrl = `${endpoints[formType].url}`;

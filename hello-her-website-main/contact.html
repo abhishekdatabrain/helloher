@@ -311,15 +311,15 @@
 
     // Dynamic API Base URL Configuration
     const getApiBaseUrl = () => {
-        const hostname = window.location.hostname;
+        const { hostname, protocol } = window.location;
 
-        // Check if running on localhost or 127.0.0.1 (development)
-        if (hostname === 'localhost' || hostname === '127.0.0.1') {
-            return 'http://localhost:8090';
+        // Check if running locally (file://, localhost, or 127.0.0.1)
+        if (protocol === 'file:' || hostname === 'localhost' || hostname === '127.0.0.1') {
+            return 'http://localhost:5018';
         }
 
-        // Default to production URL
-        return 'http://31.97.232.1:5018';
+        // Default to production HTTPS API URL
+        return 'https://api.helloher.in';
     };
 
     const API_BASE_URL = getApiBaseUrl();

@@ -43,6 +43,7 @@ import SOSForm from "../crud/forms/SOSForm";
 import BankForm from "../crud/forms/BankForm";
 import LanguageForm from "../crud/forms/LanguageForm";
 import ReviewForm from "../crud/forms/ReviewForm";
+import ContactInquiryForm from "../crud/forms/ContactInquiryForm";
 interface FormRendererProps {
   data: any;
   onClose?: any;
@@ -142,6 +143,8 @@ const FormRenderer: React.FC<FormRendererProps> = (props: any) => {
       return <BankForm {...props} />;
     case "Language":
       return <LanguageForm {...props} />;
+    case "Contact Inquiries":
+      return <ContactInquiryForm {...props} />;
     default:
       return <NoFormFallback />;
   }

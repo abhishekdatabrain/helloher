@@ -2926,3 +2926,48 @@ export const privacyPolicyFormType: FormField[] = [
     required: true,
   },
 ];
+
+export const contactInquiryFormFields: FormField[] = [
+  {
+    type: "text",
+    name: "senderName",
+    label: "Sender Name",
+    placeholder: "Sender Name",
+    isDisabled: true,
+  },
+  {
+    type: "text",
+    name: "senderEmail",
+    label: "Sender Email",
+    placeholder: "Sender Email",
+    isDisabled: true,
+  },
+  {
+    type: "text",
+    name: "senderMobile",
+    label: "Contact Number",
+    placeholder: "Contact Number",
+    isDisabled: true,
+  },
+  {
+    type: "select",
+    name: "status",
+    label: "Status",
+    placeholder: "Select Status",
+    required: true,
+    options: [
+      { value: "pending", label: "Pending" },
+      { value: "resolved", label: "Resolved" },
+      { value: "rejected", label: "Rejected" },
+    ],
+  },
+  {
+    type: "textarea",
+    name: "query",
+    label: "Message / Query",
+    placeholder: "Query",
+    rows: 4,
+    widthFull: true,
+    isDisabled: true,
+  },
+];
