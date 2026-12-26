@@ -1,4 +1,5 @@
 import { Request, Response, NextFunction } from "express";
+import { AuthenticatedRequest } from "../../middlewares/authMiddleware";
 import mongoose from "mongoose";
 import jwt from "jsonwebtoken";
 import ApiError from "../../utils/ApiError";
@@ -683,7 +684,10 @@ export class ProviderController {
         matchStage.isOnline = req.query.isOnline === "true";
       }
 
-      if (req.query.kycStatus !== undefined) {
+      const requesterRole = (req as AuthenticatedRequest).user?.role;
+      if (requesterRole === "user") {
+        matchStage.kycStatus = "approve";
+      } else if (req.query.kycStatus !== undefined) {
         matchStage.kycStatus = req.query.kycStatus;
       }
 
@@ -847,6 +851,7 @@ export class ProviderController {
             isDeleted: false,
             isActive: true,
             isBlocked: false,
+            kycStatus: "approve",
           },
         },
         {
